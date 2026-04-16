@@ -1,37 +1,44 @@
 <?php
 session_start();
-$koneksi = new mysqli('localhost', 'root', '', 'uas');
+require_once 'koneksi.php'; // 1. DRY: Menggunakan file koneksi terpusat
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-
-    $nama = $_POST['nama_lengkap'];
-    $user = $_POST['username'];
-    $pass = $_POST['password'];
-
-    // 1. Cek Username Kembar
-    $cek = $koneksi->prepare("SELECT id FROM admin WHERE username = ?");
-    $cek->bind_param("s", $user);
-    $cek->execute();
-
-    if ($cek->get_result()->num_rows > 0) {
-        $_SESSION['register_error'] = "Username sudah dipakai!";
-        header("Location: login.php"); // Kembali ke login.php
-        exit;
-    }
-
-    // 2. Hash Password
-    $hash = password_hash($pass, PASSWORD_DEFAULT);
-
-    // 3. Insert Data
-    $stmt = $koneksi->prepare("INSERT INTO admin (nama_lengkap, username, password) VALUES (?, ?, ?)");
-    $stmt->bind_param("sss", $nama, $user, $hash);
-
-    if ($stmt->execute()) {
-        $_SESSION['login_success'] = "Akun berhasil dibuat! Silakan login.";
-        header("Location: login.php");
-    } else {
-        $_SESSION['register_error'] = "Gagal mendaftar: " . $koneksi->error;
-        header("Location: login.php");
-    }
+// 4. Guard Clause: Tendang jika bukan method POST
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+    header("Location: login.php");
+    exit;
 }
+
+// 2. Naming: Variabel lebih jelas, tidak disingkat
+$namaLengkap = $_POST['nama_lengkap'];
+$username = $_POST['username'];
+$password = $_POST['password'];
+
+// Cek apakah username sudah ada di database
+$stmtCekUsername = $koneksi->prepare("SELECT id FROM admin WHERE username = ?");
+$stmtCekUsername->bind_param("s", $username);
+$stmtCekUsername->execute();
+
+if ($stmtCekUsername->get_result()->num_rows > 0) {
+    $_SESSION['register_error'] = "Username sudah dipakai!";
+    $stmtCekUsername->close(); // 5. Memory: Tutup statement sebelum exit
+    header("Location: login.php");
+    exit;
+}
+$stmtCekUsername->close(); // 5. Memory: Tutup statement
+
+// 3. Comments: Komentar redundan (seperti // Hash Password) dihapus karena kodenya sudah jelas
+$hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+
+$stmtInsert = $koneksi->prepare("INSERT INTO admin (nama_lengkap, username, password) VALUES (?, ?, ?)");
+$stmtInsert->bind_param("sss", $namaLengkap, $username, $hashedPassword);
+
+if ($stmtInsert->execute()) {
+    $_SESSION['login_success'] = "Akun berhasil dibuat! Silakan login.";
+} else {
+    $_SESSION['register_error'] = "Gagal mendaftar: " . $koneksi->error;
+}
+
+$stmtInsert->close(); // 5. Memory: Tutup statement
+header("Location: login.php");
+exit;
 ?>

@@ -1,65 +1,49 @@
 <?php
-
 session_start();
+require_once 'koneksi.php'; // Perbaikan DRY: Koneksi dipisah
 
-// 1. Koneksi Database
-$db_host = 'localhost';
-$db_user = 'root';
-$db_pass = '';
-$db_name = 'uas'; 
-
-$koneksi = new mysqli($db_host, $db_user, $db_pass, $db_name);
-
-if ($koneksi->connect_error) {
-    die("Koneksi gagal: " . $koneksi->connect_error);
-}
-
-// 2. Proses Login
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    
-    $username = $_POST['username'];
-    $password = $_POST['password']; // Password inputan user
-
-    // Cari data user berdasarkan username
-    $stmt = $koneksi->prepare("SELECT * FROM admin WHERE username = ?");
-    $stmt->bind_param("s", $username);
-    $stmt->execute();
-    $result = $stmt->get_result();
-
-    // Jika username ditemukan
-    if ($result->num_rows === 1) {
-        $data = $result->fetch_assoc();
-        
-        if (password_verify($password, $data['password'])) {
-            
-            // Login Berhasil
-            $_SESSION['admin_logged_in'] = true;
-            $_SESSION['admin_id'] = $data['id'];
-            $_SESSION['admin_username'] = $data['username'];
-            $_SESSION['admin_nama'] = $data['nama_lengkap'];
-
-            header("Location: admin.php");
-            exit;
-
-        } else {
-            // Password Salah
-            $_SESSION['login_error'] = "Password salah!";
-            header("Location: login.php");
-            exit;
-        }
-
-    } else {
-        // Username Tidak Ditemukan
-        $_SESSION['login_error'] = "Username tidak ditemukan!";
-        header("Location: login.php");
-        exit;
-    }
-
-    $stmt->close();
-    $koneksi->close();
-
-} else {
+// Perbaikan Nesting: Gunakan Guard Clause untuk method selain POST
+if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: login.php");
     exit;
 }
+
+$username = $_POST['username'];
+$password = $_POST['password']; // Perbaikan Comments: Komentar redundan dihapus
+
+$stmt = $koneksi->prepare("SELECT * FROM admin WHERE username = ?");
+$stmt->bind_param("s", $username);
+$stmt->execute();
+
+// Perbaikan Naming: Menggunakan nama yang spesifik
+$adminResult = $stmt->get_result();
+
+// Guard Clause: Jika username tidak ditemukan
+if ($adminResult->num_rows === 0) {
+    $_SESSION['login_error'] = "Username tidak ditemukan!";
+    $stmt->close(); // 2. Perbaikan Dead Code: diletakkan sebelum exit
+    header("Location: login.php");
+    exit;
+}
+
+$adminData = $adminResult->fetch_assoc();
+
+// Guard Clause: Jika password salah
+if (!password_verify($password, $adminData['password'])) {
+    $_SESSION['login_error'] = "Password salah!";
+    $stmt->close();
+    header("Location: login.php");
+    exit;
+}
+
+// Jika lolos semua pengecekan di atas, berarti Login Berhasil
+$_SESSION['admin_logged_in'] = true;
+$_SESSION['admin_id'] = $adminData['id'];
+$_SESSION['admin_username'] = $adminData['username'];
+$_SESSION['admin_nama'] = $adminData['nama_lengkap'];
+
+$stmt->close();
+header("Location: admin.php");
+exit;
+
 ?>
