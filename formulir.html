@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Pendaftaran - PPDB SD Negeri 1 Lasusua</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="icon" href="assets/img/UserLogo.png" type="image/png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="index.html">
+                <i class="bi bi-mortarboard-fill"></i> SD Negeri 1 Lasusua
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#tentang">Tentang Kami</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#program">Program</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Info Lainnya
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="index.html#alur">Alur Pendaftaran</a></li>
+                            <li><a class="dropdown-item" href="index.html#testimoni">Testimoni</a></li>
+                            <li><a class="dropdown-item" href="index.html#faq">FAQ</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#kontak">Kontak</a></li>
+                </ul>
+                <a href="cek_status.php" class="btn btn-outline-primary ms-lg-2">Cek Status</a>
+                <a href="formulir.html" class="btn btn-primary ms-lg-2 active">Daftar Sekarang</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-10 col-xl-9">
+
+                <div class="text-center mb-5">
+                    <h1 class="h2">Formulir Pendaftaran Siswa Baru</h1>
+                    <p class="lead text-muted">Ikuti 4 langkah mudah untuk mendaftarkan putra/putri Anda.</p>
+                </div>
+                
+                <div class="stepper-wrapper" id="stepperNav">
+                    <div class="step-item active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Data Siswa</div>
+                    </div>
+                    <div class="step-item" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Data Orang Tua</div>
+                    </div>
+                    <div class="step-item" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Unggah Berkas</div>
+                    </div>
+                    <div class="step-item" data-step="4">
+                        <div class="step-number">4</div>
+                        <div class="step-title">Konfirmasi</div>
+                    </div>
+                </div>
+
+                <div class="card form-card">
+                    <div class="card-body p-4 p-md-5">
+                        
+                        <form id="registrationForm" class="needs-validation" action="kirim.php" method="POST" enctype="multipart/form-data" novalidate>
+
+                            <div id="step1" class="form-step active">
+                                <h3 class="mb-4 fw-bold">Langkah 1: Data Calon Siswa</h3>
+                                <div class="row g-3">
+                                    <div class="col-md-12">
+                                        <label for="namaLengkap" class="form-label">Nama Lengkap Siswa</label>
+                                        <input type="text" class="form-control" id="namaLengkap" name="Nama_Siswa" required>
+                                        <div class="invalid-feedback">Nama lengkap wajib diisi.</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="tempatLahir" class="form-label">Tempat Lahir</label>
+                                        <input type="text" class="form-control" id="tempatLahir" name="Tempat_Lahir" required>
+                                        <div class="invalid-feedback">Tempat lahir wajib diisi.</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="tanggalLahir" class="form-label">Tanggal Lahir</label>
+                                        <input type="date" class="form-control" id="tanggalLahir" name="Tanggal_Lahir" required>
+                                        <div class="invalid-feedback">Tanggal lahir wajib diisi.</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Jenis Kelamin</label>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="Jenis_Kelamin" id="lakiLaki" value="Laki-laki" required>
+                                            <label class="form-check-label" for="lakiLaki">Laki-laki</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="Jenis_Kelamin" id="perempuan" value="Perempuan" required>
+                                            <label class="form-check-label" for="perempuan">Perempuan</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="agama" class="form-label">Agama</label>
+                                        <select class="form-select" id="agama" name="Agama" required>
+                                            <option value="" selected disabled>Pilih...</option>
+                                            <option value="Islam">Islam</option>
+                                            <option value="Kristen Protestan">Kristen Protestan</option>
+                                            <option value="Kristen Katolik">Kristen Katolik</option>
+                                            <option value="Hindu">Hindu</option>
+                                            <option value="Buddha">Buddha</option>
+                                            <option value="Khonghucu">Khonghucu</option>
+                                        </select>
+                                        <div class="invalid-feedback">Silakan pilih agama.</div>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="alamat" class="form-label">Alamat Lengkap Sesuai KK</label>
+                                        <textarea class="form-control" id="alamat" name="Alamat" rows="3" required></textarea>
+                                        <div class="invalid-feedback">Alamat wajib diisi.</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-end mt-4">
+                                    <button type="button" class="btn btn-primary next-step">Selanjutnya <i class="bi bi-arrow-right"></i></button>
+                                </div>
+                            </div>
+
+                            <div id="step2" class="form-step">
+                                <h3 class="mb-4 fw-bold">Langkah 2: Data Orang Tua / Wali</h3>
+                                
+                                <h5 class="fw-bold text-primary">Data Ayah</h5>
+                                <hr class="mt-0">
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label for="namaAyah" class="form-label">Nama Lengkap Ayah</label>
+                                        <input type="text" class="form-control" id="namaAyah" name="Nama_Ayah" required>
+                                        <div class="invalid-feedback">Nama Ayah wajib diisi.</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="pekerjaanAyah" class="form-label">Pekerjaan Ayah</label>
+                                        <input type="text" class="form-control" id="pekerjaanAyah" name="Pekerjaan_Ayah" required>
+                                        <div class="invalid-feedback">Pekerjaan Ayah wajib diisi.</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="waAyah" class="form-label">No. Telepon / WA (Aktif)</label>
+                                        <input type="text" class="form-control" id="waAyah" name="WA_Ayah" placeholder="08..." pattern="[0-9]+" required> 
+                                        <div class="invalid-feedback">No. WA Ayah wajib diisi dan hanya boleh berisi angka.</div> 
+                                    </div>
+                                </div>
+                                
+                                <h5 class="fw-bold text-primary mt-4">Data Ibu</h5>
+                                <hr class="mt-0">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="namaIbu" class="form-label">Nama Lengkap Ibu</label>
+                                        <input type="text" class="form-control" id="namaIbu" name="Nama_Ibu" required>
+                                        <div class="invalid-feedback">Nama Ibu wajib diisi.</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="pekerjaanIbu" class="form-label">Pekerjaan Ibu</label>
+                                        <input type="text" class="form-control" id="pekerjaanIbu" name="Pekerjaan_Ibu" required>
+                                        <div class="invalid-feedback">Pekerjaan Ibu wajib diisi.</div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="waIbu" class="form-label">No. Telepon / WA <span class="text-muted">(Opsional)</span></label>
+                                        <input type="text" class="form-control" id="waIbu" name="WA_Ibu_(Opsional)" placeholder="08..." pattern="[0-9]*"> 
+                                        <div class="invalid-feedback">Nomor WA Ibu hanya boleh berisi angka.</div> 
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between mt-4">
+                                    <button type="button" class="btn btn-outline-secondary prev-step"><i class="bi bi-arrow-left"></i> Kembali</button>
+                                    <button type="button" class="btn btn-primary next-step">Selanjutnya <i class="bi bi-arrow-right"></i></button>
+                                </div>
+                            </div>
+
+                            <div id="step3" class="form-step">
+                                <h3 class="mb-4 fw-bold">Langkah 3: Unggah Berkas</h3>
+                                <div class="alert alert-info" role="alert">
+                                    <i class="bi bi-info-circle-fill me-2"></i> <strong>Perhatian!</strong> Pastikan file jelas terbaca. Format: PDF, JPG, PNG. Max 2MB.
+                                </div>
+                                <div class="mb-3">
+                                    <label for="fileAkta" class="form-label">Akta Kelahiran Siswa</label>
+                                    <input class="form-control" type="file" id="fileAkta" name="Akta_Kelahiran" accept=".pdf,.jpg,.jpeg,.png" required>
+                                    <div class="invalid-feedback">Akta Kelahiran wajib diunggah.</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="fileKK" class="form-label">Kartu Keluarga (KK)</label>
+                                    <input class="form-control" type="file" id="fileKK" name="Kartu_Keluarga" accept=".pdf,.jpg,.jpeg,.png" required>
+                                    <div class="invalid-feedback">Kartu Keluarga wajib diunggah.</div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="fileFoto" class="form-label">Pas Foto Siswa 3x4 (Latar Biru/Merah)</label>
+                                    <input class="form-control" type="file" id="fileFoto" name="Pas_Foto" accept=".jpg,.jpeg,.png" required>
+                                    <div class="invalid-feedback">Pas Foto wajib diunggah.</div>
+                                </div>
+                                <div class="d-flex justify-content-between mt-4">
+                                    <button type="button" class="btn btn-outline-secondary prev-step"><i class="bi bi-arrow-left"></i> Kembali</button>
+                                    <button type="button" class="btn btn-primary next-step">Selanjutnya <i class="bi bi-arrow-right"></i></button>
+                                </div>
+                            </div>
+
+                            <div id="step4" class="form-step">
+                                <h3 class="mb-4 fw-bold">Langkah 4: Konfirmasi</h3>
+                                <div class="alert alert-light border p-4 rounded-3">
+                                    <h5 class="fw-bold">Pernyataan</h5>
+                                    <p>Silakan periksa kembali semua data yang telah Anda masukkan pada langkah-langkah sebelumnya. Pastikan tidak ada kesalahan pengetikan.</p>
+                                    <div class="form-check fs-5">
+                                        <input class="form-check-input" type="checkbox" value="Setuju" id="konfirmasiData" name="Konfirmasi" required>
+                                        <label class="form-check-label" for="konfirmasiData">
+                                            Saya menyatakan bahwa semua data yang saya isi adalah benar.
+                                        </label>
+                                        <div class="invalid-feedback mt-2">Anda harus menyetujui pernyataan ini.</div>
+                                    </div>
+                                </div>
+                                <div class="d-flex justify-content-between mt-4">
+                                    <button type="button" class="btn btn-outline-secondary prev-step"><i class="bi bi-arrow-left"></i> Kembali</button>
+                                    <button type="submit" class="btn btn-success btn-lg">
+                                        <i class="bi bi-send-check-fill me-2"></i> Kirim Pendaftaran
+                                    </button>
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="kontak" class="pt-5 pb-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="fw-bold"><i class="bi bi-mortarboard-fill"></i> SD Negeri 1 Lasusua</h5>
+                    <p>Jl. Trans Sulawesi, Desa Lasusua, Kec. Lasusua, Kab. Kolaka Utara, Sulawesi Tenggara 93911</p>
+                    <p>
+                        <i class="bi bi-telephone-fill"></i> (Silakan isi No. Telp)<br>
+                        <i class="bi bi-envelope-fill"></i> sdnsatulasusua@gmail.com
+                    </p>
+                </div>
+                
+                <div class="col-md-2 offset-md-1 mb-4">
+                    <h5 class="fw-bold">Navigasi</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="index.html#tentang">Tentang</a></li>
+                        <li><a href="index.html#program">Program</a></li>
+                        <li><a href="index.html#kontak">Kontak</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-md-4 offset-md-1 mb-4">
+                    <h5 class="fw-bold">Terhubung Dengan Kami</h5>
+                    <p>Dapatkan informasi terbaru dari media sosial kami.</p>
+                    <a href="#" class="fs-4 me-3"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="fs-4 me-3"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="fs-4 me-3"><i class="bi bi-youtube"></i></a>
+                    <a href="#" class="fs-4"><i class="bi bi-tiktok"></i></a>
+                </div>
+            </div>
+            <hr class="my-3">
+            <div class="text-center">
+                <p>© 2025 SD Negeri 1 Lasusua. Dibuat dengan </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/formulir.js"></script>
+
+</body>
+</html>

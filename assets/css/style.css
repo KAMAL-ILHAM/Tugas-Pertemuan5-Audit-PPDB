@@ -1,0 +1,702 @@
+/* ============================================================
+   CSS UTAMA UNTUK HALAMAN PUBLIK - DENGAN PALET WARNA BARU
+   ============================================================ */
+
+:root {
+    --primary-color: #6184DB;
+    --secondary-color: #50C5B7;
+    --success-color: #9CEC5B;
+    --warning-color: #F0F465;
+    --dark-purple: #533A71;
+    --light-grey: #f4f7f6;
+    --text-dark: #333;
+    --text-light: #f8f9fa;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: var(--text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+    background-color: var(--light-grey);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 700;
+    color: var(--dark-purple);
+}
+
+/* ============================================================
+   BAGIAN TOMBOL (BUTTONS)
+   ============================================================ */
+
+.btn {
+    border-radius: 50px;
+    padding: 10px 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #4D70CE; /* Sedikit lebih gelap */
+    border-color: #4D70CE;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(97, 132, 219, 0.4);
+}
+
+.btn-warning {
+    background-color: var(--warning-color);
+    border-color: var(--warning-color);
+    color: var(--dark-purple); /* Teks gelap agar kontras */
+}
+
+.btn-warning:hover {
+    background-color: #DDD45F; /* Sedikit lebih gelap */
+    border-color: #DDD45F;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(240, 244, 101, 0.4);
+}
+
+.btn-outline-light {
+    border-color: rgba(255, 255, 255, 0.8);
+    color: var(--text-light);
+}
+
+.btn-outline-light:hover {
+    background-color: var(--text-light);
+    color: var(--primary-color);
+    border-color: var(--text-light);
+}
+
+.btn-outline-primary {
+    border-radius: 50px;
+    font-weight: 600;
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-success {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+    color: var(--dark-purple); /* Teks gelap agar kontras */
+}
+
+.btn-success:hover {
+    background-color: #89D94C;
+    border-color: #89D94C;
+    box-shadow: 0 4px 12px rgba(156, 236, 91, 0.4);
+}
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+
+.navbar-brand {
+    font-size: 1.35rem;
+}
+
+.navbar-brand .bi {
+    color: var(--primary-color); /* Icon warna primer */
+}
+
+.navbar-nav .nav-link {
+    font-weight: 600;
+    margin-right: 15px;
+    color: var(--dark-purple);
+    transition: color 0.3s ease;
+    font-size: 0.9rem;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: var(--primary-color);
+}
+
+.navbar .btn {
+    padding: 8px 22px;
+    font-size: 0.9rem;
+}
+
+.dropdown-menu {
+    border-radius: 10px;
+    border: 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-item {
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 10px 20px;
+    color: var(--dark-purple);
+}
+
+.dropdown-item:hover {
+    background-color: rgba(97, 132, 219, 0.1);
+    color: var(--primary-color);
+}
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+
+.hero-section {
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color)); /* Gradasi */
+    background-size: cover;
+    background-attachment: fixed;
+    padding: 150px 0;
+    position: relative;
+    color: var(--text-light);
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.hero-section h1 {
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    margin-bottom: 20px;
+    color: var(--text-light); /* Judul putih */
+}
+
+.hero-section p {
+    font-size: 1.25rem;
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+}
+
+/* ============================================================
+   KOMPONEN HALAMAN UTAMA
+   ============================================================ */
+
+.info-card {
+    border-radius: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: #fff;
+    padding: 30px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05); /* Tambahkan shadow default */
+}
+
+.info-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+.icon-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    font-size: 28px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    color: var(--text-light);
+}
+
+.icon-circle.bg-primary {
+    background-color: var(--primary-color) !important;
+}
+
+.icon-circle.bg-warning {
+    background-color: var(--warning-color) !important;
+    color: var(--dark-purple) !important; /* Teks gelap */
+}
+
+.icon-circle.bg-success {
+    background-color: var(--success-color) !important;
+    color: var(--dark-purple) !important; /* Teks gelap */
+}
+
+#tentang img {
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+#tentang .bi {
+    color: var(--primary-color); /* Icon di bagian tentang */
+}
+
+.badge {
+    font-size: 0.9em;
+    padding: 0.5em 1em;
+}
+
+.badge.bg-primary-subtle {
+    background-color: rgba(97, 132, 219, 0.1) !important;
+    color: var(--primary-color) !important;
+}
+
+.badge.bg-warning {
+    background-color: var(--warning-color) !important;
+    color: var(--dark-purple) !important;
+}
+
+.badge.bg-success {
+    background-color: var(--success-color) !important;
+    color: var(--dark-purple) !important;
+}
+
+.badge.bg-danger {
+    background-color: #dc3545 !important; /* Biarkan merah standar untuk danger */
+    color: var(--text-light) !important;
+}
+
+.stats-section {
+    background: linear-gradient(to right, var(--dark-purple), #7a5ba0); /* Gradasi ungu lebih gelap */
+    color: var(--text-light);
+    padding: 80px 0;
+}
+
+.stats-section .stat-number {
+    font-size: 3.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.stats-section .stat-text {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.step-card {
+    position: relative;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.step-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.step-number {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background-color: rgba(97, 132, 219, 0.1); 
+    color: var(--primary-color);
+    font-size: 32px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px auto;
+    border: 3px solid var(--primary-color);
+    box-shadow: 0 0 0 5px rgba(97, 132, 219, 0.1);
+}
+/* ============================================================
+    Tampilan Desktop / Tablet
+   ============================================================ */
+@media (min-width: 768px) {
+    .step-card:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        top: 50px;
+        right: -45%;
+        width: 90%;
+        height: 3px;
+        background-color: var(--primary-color);
+        opacity: 0.2;
+        z-index: -1;
+    }
+}
+/* ============================================================
+    Tampilan HP / Mobile
+   ============================================================ */
+@media (max-width: 767px) {
+    .step-card:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        bottom: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 3px;
+        height: 40px;
+        background-color: var(--primary-color);
+        opacity: 0.2;
+        z-index: -1;
+    }
+}
+
+.card-img-top {
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+.card {
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 0;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.testimonial-card {
+    background-color: #fff;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    height: 100%;
+}
+
+.testimonial-card img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid var(--primary-color);
+}
+
+.testimonial-card .quote {
+    font-style: italic;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.testimonial-card .author {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.testimonial-card .role {
+    font-size: 0.9em;
+    color: #777;
+}
+
+.accordion-button:not(.collapsed) {
+    color: var(--primary-color);
+    background-color: rgba(97, 132, 219, 0.1);
+    box-shadow: none;
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+    border-color: rgba(97, 132, 219, 0.5);
+}
+
+.accordion-item {
+    border: 1px solid rgba(0, 0, 0, .125);
+    border-radius: 15px !important;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.accordion-body {
+    background-color: #f8f9fa;
+}
+
+.input-group-lg .form-control {
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+}
+
+.input-group-lg .btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+}
+
+.input-group .form-control {
+    border-top-left-radius: 50px;
+    border-bottom-left-radius: 50px;
+}
+
+.input-group .btn {
+    border-top-right-radius: 50px;
+    border-bottom-right-radius: 50px;
+}
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item img {
+    transition: transform 0.4s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.map-container {
+    border-radius: 15px;
+    overflow: hidden;
+    height: 400px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.contact-info li {
+    list-style-type: none;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.contact-info li i {
+    width: 30px;
+    color: var(--primary-color);
+}
+
+footer {
+    background-color: var(--dark-purple);
+    color: var(--text-light);
+}
+
+footer a {
+    color: var(--text-light);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+footer .list-unstyled li {
+    margin-bottom: 8px;
+}
+
+footer .bi {
+    margin-right: 10px;
+}
+
+footer .navbar-brand .bi {
+    color: var(--text-light); /* Icon brand di footer */
+}
+
+/* ============================================================
+   CSS FORMULIR STEPPER
+   ============================================================ */
+
+.stepper-wrapper {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.stepper-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: #e0e0e0;
+    z-index: 1;
+}
+
+.step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 25%;
+    z-index: 2;
+    position: relative;
+}
+
+.step-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #e0e0e0;
+    font-size: small;
+    color: black;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid var(--light-grey);
+    transition: all 0.3s ease;
+}
+
+.step-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #aaa;
+    margin-top: 8px;
+    transition: all 0.3s ease;
+}
+
+.step-item.active .step-number {
+    background-color: var(--primary-color);
+}
+
+.step-item.active .step-title {
+    color: var(--primary-color);
+}
+
+.step-item.completed .step-number {
+    background-color: var(--success-color);
+}
+
+.step-item.completed .step-title {
+    color: var(--text-dark);
+}
+
+.form-card {
+    border: 0;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    margin-bottom: 5rem;
+}
+
+.form-step {
+    display: none;
+}
+
+.form-step.active {
+    display: block;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #555;
+}
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    padding: 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(97, 132, 219, 0.1);
+}
+
+/* ============================================================
+   CSS CEK STATUS
+   ============================================================ */
+
+.check-card {
+    border: 0;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    max-width: 600px;
+    margin: 2rem auto;
+}
+
+.content-wrapper {
+    flex: 1;
+}
+
+/* ============================================================
+   CSS HALAMAN SUKSES
+   ============================================================ */
+
+.success-card {
+    border: 0;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    padding: 40px;
+    max-width: 720px;
+    text-align: center;
+}
+
+.success-icon {
+    font-size: 5rem;
+    color: var(--success-color);
+}
+
+.registration-number {
+    background-color: rgba(97, 132, 219, 0.1);
+    border: 2px dashed var(--primary-color);
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* ============================================================
+   GALLERY UPDATE (DENGAN FITUR BARU)
+   ============================================================ */
+/* Perbaikan: Dihapus backslash (\) sebelum titik */
+
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-item img {
+    transition: transform 0.4s ease;
+
+    /* === 3 BARIS INI BARU DITAMBAHKAN === */
+    width: 100%;         /* Paksa gambar mengisi lebar kolom */
+    height: 250px;       /* Paksa semua gambar punya tinggi 250px */
+    object-fit: cover;   /* Ini kuncinya: Potong (crop) agar pas & tidak penyet */
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+/* ============================================================
+   CSS TAMBAHAN UNTUK HALAMAN TENGAH (SUKSES)
+   ============================================================ */
+
+body.body-tengah {
+    background-color: var(--light-grey);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}

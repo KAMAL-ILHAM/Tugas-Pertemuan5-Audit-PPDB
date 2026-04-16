@@ -1,0 +1,350 @@
+/* ============================================================
+    CSS UTAMA UNTUK HALAMAN ADMIN & LOGIN 
+   ============================================================ */
+
+:root {
+    --primary-color: #6184DB;
+    --primary-hover: #4D70CE;
+    --secondary-color: #50C5B7;
+    --success-color: #9CEC5B;
+    --success-hover: #86d646;
+    --warning-color: #F0F465;
+    --dark-purple: #533A71;
+    --light-grey: #f4f7f6;
+    --text-dark: #333;
+    --text-light: #f8f9fa;
+    --border-color: #e0e0e0;
+}
+
+/* ============================================================
+    ENGATURAN UMUM (BODY)
+   ============================================================ */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--light-grey);
+    color: var(--text-dark);
+}
+
+/* Style khusus halaman Login agar ada di tengah */
+body.body-tengah {
+    background-color: var(--light-grey);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* Helper untuk menyembunyikan elemen */
+.d-none-custom {
+    display: none !important;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+/* ============================================================
+    HALAMAN LOGIN & REGISTER CARD
+   ============================================================ */
+
+.login-card {
+    border: 0;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(83, 58, 113, 0.1);
+    width: 100%;
+    max-width: 450px;
+    overflow: hidden;
+    background: white;
+}
+
+/* Header Gradient di dalam Card */
+.login-header {
+    background: linear-gradient(135deg, var(--dark-purple), #7a5ba0);
+    color: var(--text-light);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 15px rgba(83, 58, 113, 0.2);
+}
+
+/* --- LOGIKA INPUT GROUP (SEAMLESS BORDER) --- */
+
+.input-group {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    border-radius: 12px;
+    /* Jangan overflow hidden di sini jika ingin focus ring terlihat utuh, 
+       tapi untuk desain ini kita atur manual border radius anak-anaknya */
+}
+
+/* 1. Ikon Paling Kiri (User/Key/Lock) */
+.input-group .input-group-text:first-child {
+    background-color: #fbfbfb;
+    border: 1px solid var(--border-color);
+    border-right: 0; /* Hilangkan border kanan agar nyambung */
+    color: var(--primary-color);
+    padding-left: 20px;
+    padding-right: 15px;
+    border-top-left-radius: 12px !important;
+    border-bottom-left-radius: 12px !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+/* 2. Input Form (Tengah) */
+.login-card .form-control {
+    border: 1px solid var(--border-color);
+    border-left: 0; /* Hilangkan border kiri */
+    border-right: 0; /* Default hilangkan kanan (jaga-jaga kalau ada mata) */
+    padding: 14px 14px 14px 0;
+    font-size: 0.95rem;
+    background-color: #fbfbfb;
+    border-radius: 0 !important; /* Kotak, radius diurus siblingnya */
+}
+
+/* Jika input adalah elemen terakhir (misal username gak ada mata), kasih radius kanan */
+.input-group .form-control:last-child {
+    border-right: 1px solid var(--border-color);
+    border-top-right-radius: 12px !important;
+    border-bottom-right-radius: 12px !important;
+}
+
+/* 3. Ikon Paling Kanan (Tombol Mata) */
+.input-group .input-group-text:last-child:not(:first-child) {
+    background-color: #fbfbfb;
+    border: 1px solid var(--border-color);
+    border-left: 0; /* Nyambung sama input */
+    color: #888;
+    padding-left: 10px;
+    padding-right: 20px;
+    border-top-right-radius: 12px !important;
+    border-bottom-right-radius: 12px !important;
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+}
+
+/* Efek Fokus & Hover */
+.login-card .form-control:focus {
+    box-shadow: none;
+    background-color: #fff;
+    border-color: var(--primary-color);
+}
+
+/* Saat input fokus, ikon kiri & kanan ikut berubah warnanya */
+.form-control:focus + .input-group-text,
+.input-group:focus-within .input-group-text {
+    background-color: #fff;
+    border-color: var(--primary-color);
+    color: var(--dark-purple);
+}
+
+.input-group .input-group-text:last-child:hover {
+    color: var(--primary-color);
+}
+
+
+/* --- TOMBOL --- */
+
+/* Tombol Login */
+.login-card .btn-primary {
+    border-radius: 50px;
+    padding: 14px;
+    font-weight: 600;
+    font-size: 1rem;
+    background: var(--primary-color);
+    border: none;
+    box-shadow: 0 4px 10px rgba(97, 132, 219, 0.3);
+    transition: all 0.3s ease;
+}
+
+.login-card .btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(97, 132, 219, 0.4);
+}
+
+/* Tombol Register */
+.btn-success-custom {
+    border-radius: 50px;
+    padding: 14px;
+    font-weight: 600;
+    font-size: 1rem;
+    width: 100%;
+    color: var(--dark-purple);
+    background-color: var(--success-color);
+    border: none;
+    box-shadow: 0 4px 10px rgba(156, 236, 91, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-success-custom:hover {
+    background-color: var(--success-hover);
+    color: var(--dark-purple);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(156, 236, 91, 0.4);
+}
+
+/* Link Navigasi Bawah */
+.login-footer-text {
+    color: #888;
+    font-size: 0.9rem;
+}
+
+.login-footer-link {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.login-footer-link:hover {
+    color: var(--dark-purple);
+    text-decoration: underline;
+}
+
+/* Animasi Form */
+.form-section {
+    animation: fadeInUp 0.5s ease-in-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ============================================================
+   HALAMAN ADMIN (NAVBAR, TABLE, DLL - TETAP DIPERTAHANKAN)
+   ============================================================ */
+
+.navbar-admin {
+    background: linear-gradient(to right, var(--dark-purple), #7a5ba0);
+    padding: 1rem 0;
+}
+
+.navbar-admin .navbar-brand {
+    color: var(--text-light);
+    font-weight: 700;
+}
+
+.navbar-admin .navbar-brand .bi {
+    color: var(--success-color);
+}
+
+.navbar-admin .nav-link {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.navbar-admin .nav-link:hover,
+.navbar-admin .nav-link.active {
+    color: var(--success-color);
+}
+
+.btn-logout {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: white;
+    border-radius: 50px;
+    padding: 8px 20px;
+}
+
+.btn-logout:hover {
+    background-color: #c82333;
+    transform: translateY(-2px);
+}
+
+.table-hover tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+.badge {
+    font-size: 0.85rem;
+    padding: 0.5em 0.75em;
+}
+
+.badge-pending {
+    background-color: var(--warning-color);
+    color: var(--dark-purple);
+}
+
+.badge-approved {
+    background-color: var(--success-color);
+    color: var(--dark-purple);
+}
+
+.badge-rejected {
+    background-color: #dc3545;
+    color: white;
+}
+
+.btn-approve {
+    background-color: var(--success-color);
+    border-color: var(--success-color);
+    color: var(--dark-purple);
+}
+
+.btn-approve:hover {
+    background-color: #89D94C;
+}
+
+.btn-reject {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: white;
+}
+
+.btn-reject:hover {
+    background-color: #c82333;
+}
+
+.nav-tabs-custom {
+    border-bottom: 0;
+}
+
+.nav-tabs-custom .nav-link {
+    border: 0;
+    padding: 1rem 1.5rem;
+    font-weight: 600;
+    color: #666;
+    background: transparent;
+}
+
+.nav-tabs-custom .nav-link.active {
+    border-bottom: 3px solid var(--primary-color);
+    color: var(--primary-color);
+    background-color: #f8f9fa;
+}
+
+.stat-card {
+    border-radius: 15px;
+    border: 0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card .stat-icon {
+    font-size: 3rem;
+    opacity: 0.3;
+    color: var(--primary-color);
+}
+
+.stat-card .stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--dark-purple);
+}
